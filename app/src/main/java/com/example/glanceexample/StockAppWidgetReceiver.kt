@@ -1,8 +1,8 @@
-package com.example.glanceexample.glance
+package com.example.glanceexample
 
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import com.example.glancewidget.glance.StockAppWidget
+import com.example.glanceexample.StockAppWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

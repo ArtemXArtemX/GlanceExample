@@ -1,35 +1,31 @@
-package com.example.glancewidget.glance
+package com.example.glanceexample
 
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
-import androidx.glance.Image
-import androidx.glance.ImageProvider
-import androidx.glance.action.clickable
-import androidx.glance.appwidget.SizeMode
-import androidx.glance.appwidget.state.LocalSize
-import androidx.glance.cornerRadius
-import androidx.glance.layout.Alignment
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.Image
+import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
+import androidx.glance.background
 import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
-import androidx.glance.background
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
+import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.text.FontWeight
-import com.example.glanceexample.glance.PriceDataRepo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -140,7 +136,7 @@ class StockAppWidget : GlanceAppWidget() {
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
             modifier = GlanceModifier
                 .fillMaxSize()
-                .cornerRadius(15.dp)
+                .cornerRadius(15.dp) // <-- работает с import androidx.glance.appwidget.cornerRadius
                 .background(GlanceTheme.colors.background)
                 .padding(8.dp)
         ) {
@@ -149,9 +145,9 @@ class StockAppWidget : GlanceAppWidget() {
             Image(
                 provider = ImageProvider(
                     if (PriceDataRepo.change > 0)
-                        com.example.glancewidget.R.drawable.up_arrow
+                        R.drawable.up_arrow
                     else
-                        com.example.glancewidget.R.drawable.down_arrow
+                        R.drawable.down_arrow
                 ),
                 contentDescription = "Arrow",
                 modifier = GlanceModifier
@@ -160,5 +156,4 @@ class StockAppWidget : GlanceAppWidget() {
             )
         }
     }
-
 }
